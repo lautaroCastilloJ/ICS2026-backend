@@ -1,0 +1,43 @@
+# Configuración de severidades de los analizadores de código (TP5 - Eje 1).
+#
+# Línea base: al activar AnalysisMode=Recommended y Roslynator aparecieron estas
+# reglas sobre el código existente. Se bajan a "suggestion" para que la DoD
+# (`dotnet build -warnaserror`) siga en verde: los hallazgos se siguen viendo en
+# el IDE, y la deuda técnica se mide en SonarCloud.
+# Cualquier regla NUEVA que aparezca sigue siendo warning y corta el build.
+# Al corregir una regla de la línea base, se borra su entrada de este archivo.
+
+root = true
+
+[*.cs]
+
+# --- Convenciones que el equipo adopta a propósito -----------------------------
+# Nombres de pruebas con guiones bajos (Metodo_Escenario_Resultado), convención xUnit.
+dotnet_diagnostic.CA1707.severity = suggestion
+# Nombres impuestos por xUnit o por el dominio.
+dotnet_diagnostic.CA1711.severity = suggestion
+dotnet_diagnostic.CA1716.severity = suggestion
+dotnet_diagnostic.CA1710.severity = suggestion
+
+# --- Deuda técnica registrada (a evaluar en el informe y el plan PDCA) --------
+# Globalización: comparaciones y formatos dependientes de la cultura.
+dotnet_diagnostic.CA1304.severity = suggestion
+dotnet_diagnostic.CA1305.severity = suggestion
+dotnet_diagnostic.CA1311.severity = suggestion
+# Comparación sin distinguir mayúsculas. Ojo: en consultas de EF Core cambiarla
+# afecta la traducción a SQL (ver defecto de búsqueda corregido en el TP4).
+dotnet_diagnostic.CA1862.severity = suggestion
+# Rendimiento.
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1847.severity = suggestion
+dotnet_diagnostic.CA1861.severity = suggestion
+# Diseño y uso correcto de la API.
+dotnet_diagnostic.CA1000.severity = suggestion
+dotnet_diagnostic.CA1050.severity = suggestion
+dotnet_diagnostic.CA1725.severity = suggestion
+dotnet_diagnostic.CA1806.severity = suggestion
+dotnet_diagnostic.CA1816.severity = suggestion
+dotnet_diagnostic.CA2201.severity = suggestion
+dotnet_diagnostic.CA2208.severity = suggestion
+# Roslynator: constructores estándar en excepciones propias.
+dotnet_diagnostic.RCS1194.severity = suggestion

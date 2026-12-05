@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    Análisis estático de código (TP5 - Eje 1).
+    Se define una sola vez para TODOS los proyectos de la solución: los analizadores
+    de Roslyn solo inspeccionan el proyecto donde están instalados, y la lógica de
+    negocio vive en Application/Domain/Data, no solo en Api.
+    Las severidades se ajustan en .editorconfig para que los hallazgos se reporten
+    (IDE y SonarCloud) sin romper `dotnet build -warnaserror` de la DoD.
+  -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>8.0-recommended</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Roslynator.Analyzers" Version="5.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

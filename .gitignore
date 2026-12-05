@@ -367,3 +367,6 @@ appsettings.Development.json
 .idea/
 
 .env
+# Resultados de pruebas y cobertura (TP5)
+TestResults/
+.sonarqube/
