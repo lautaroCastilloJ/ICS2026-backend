@@ -6,7 +6,10 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-# Restaurar dependencias en una capa propia (se cachea)
+# Restaurar dependencias en una capa propia (se cachea).
+# Directory.Build.props va antes del restore porque agrega paquetes (analizadores)
+# a todos los proyectos: sin él, el restore no los incluye.
+COPY Directory.Build.props ./
 COPY Dsw2025Tpi.Api/Dsw2025Tpi.Api.csproj                 Dsw2025Tpi.Api/
 COPY Dsw2025Tpi.Application/Dsw2025Tpi.Application.csproj Dsw2025Tpi.Application/
 COPY Dsw2025Tpi.Data/Dsw2025Tpi.Data.csproj               Dsw2025Tpi.Data/
