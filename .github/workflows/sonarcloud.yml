@@ -1,0 +1,79 @@
+name: SonarCloud - Análisis estático y cobertura
+
+# TP5 - Eje 1: mide complejidad, deuda técnica, duplicación y cobertura de la API
+# en cada push y Pull Request. Es un workflow separado de deploy.yml: el análisis
+# informa la calidad, pero no bloquea el despliegue (eso lo hace run-tests).
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [development, main]
+  workflow_dispatch:
+
+env:
+  # Claves del proyecto en SonarCloud (no son secretas; el token sí va en Secrets).
+  SONAR_PROJECT_KEY: "lautaroCastilloJ_ICS2026-backend"
+  SONAR_ORGANIZATION: "lautarocastilloj"
+
+jobs:
+  sonarcloud:
+    name: Build, tests y análisis
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Obtener el código (historial completo para el blame de SonarCloud)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 2. Instalar Java 17 (lo requiere el scanner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 3. Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 4. Cachear paquetes de SonarCloud
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: 5. Instalar SonarScanner para .NET
+        run: dotnet tool install --global dotnet-sonarscanner
+
+      - name: 6. Iniciar el análisis
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: >
+          dotnet sonarscanner begin
+          /k:"${{ env.SONAR_PROJECT_KEY }}"
+          /o:"${{ env.SONAR_ORGANIZATION }}"
+          /d:sonar.host.url="https://sonarcloud.io"
+          /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
+          /d:sonar.cs.opencover.reportsPaths="**/TestResults/**/coverage.opencover.xml"
+          /d:sonar.exclusions="**/bin/**,**/obj/**,**/Migrations/**"
+
+      - name: 7. Compilar
+        run: dotnet build Dsw2025Tpi.sln --no-incremental
+
+      # Las pruebas que necesitan SQL Server quedan fuera, igual que en deploy.yml.
+      - name: 8. Ejecutar pruebas con cobertura (OpenCover)
+        run: >
+          dotnet test Dsw2025Tpi.sln --no-build
+          --filter "Category!=RequiresSqlServer"
+          --collect:"XPlat Code Coverage"
+          --results-directory TestResults
+          -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+
+      - name: 9. Enviar el análisis a SonarCloud
+        if: ${{ !cancelled() }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"

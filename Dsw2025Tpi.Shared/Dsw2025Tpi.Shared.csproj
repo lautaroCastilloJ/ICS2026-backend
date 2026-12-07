@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Idioma de Resources/Messages.resx (regla CA1824). -->
+    <NeutralLanguage>es</NeutralLanguage>
   </PropertyGroup>
 
   <!--
