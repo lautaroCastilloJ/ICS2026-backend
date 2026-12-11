@@ -67,7 +67,7 @@ Las métricas no se explican solas: varias se explican entre sí. Estas son las 
 
 - **Entrega:** 0 fallas en `development` en todo el período, Change Failure Rate 0 % y MTTR "no aplica".
 - **Producto:** 266 de 433 condiciones (61,4 %) no las ejecuta ninguna prueba; en `OrderService`, el servicio que maneja pedidos y stock, la cobertura de condiciones es 29,7 %.
-- **Lectura:** el pipeline no falla porque **solo puede fallar donde hay pruebas**. La única falla del período (la demo del TP4) se detectó porque existía una prueba específica del descuento de stock. Un MTTR perfecto con esta cobertura no demuestra robustez: demuestra que el Quality Gate ve una parte del código. Por eso el plan PDCA (sección 7) pone la cobertura de condiciones ≥ 70 % como meta de los dos servicios críticos.
+- **Lectura:** el pipeline no falla porque **solo puede fallar donde hay pruebas**. La única falla del período se detectó porque existía una prueba específica del descuento de stock. Un MTTR perfecto con esta cobertura no demuestra robustez: demuestra que el Quality Gate ve una parte del código. Por eso el plan PDCA (sección 7) pone la cobertura de condiciones ≥ 70 % como meta de los dos servicios críticos.
 
 ### 6.2 Complejidad de los servicios críticos ↔ tiempo en las columnas de calidad
 

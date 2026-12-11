@@ -1,6 +1,6 @@
 ## 8. Conclusiones
 
-1. **Medir con propósito cambió la lectura de los números.** Sin GQM, el rating A de mantenibilidad, la duplicación del 2,7 % y el pipeline siempre verde se habrían leído como "todo bien". Al preguntarnos para qué medíamos aparecieron las salvedades: la deuda está subestimada porque el modelo SQALE no cuenta las reglas externas, la duplicación está concentrada en un solo módulo y un pipeline sin fallas con el 38,6 % de condiciones cubiertas habla más de lo que el Quality Gate no ve que de la robustez del sistema.
+1. **Medir con propósito cambió la lectura de los números.** Sin GQM, el rating A de mantenibilidad, la duplicación del 2,7 % y el pipeline siempre verde se habrían leído como que estaba todo bien. Al preguntarnos para qué medíamos aparecieron las salvedades: la deuda está subestimada porque el modelo SQALE no cuenta las reglas externas, la duplicación está concentrada en un solo módulo y un pipeline sin fallas con el 38,6 % de condiciones cubiertas habla más de lo que el Quality Gate no ve que de la robustez del sistema.
 
 2. **Los problemas de producto están localizados y son tratables.** No hay métodos ilegibles (ninguno supera la cognitiva de 15). Hay 4 métodos con demasiados caminos y un módulo con reglas copiadas. El plan PDCA ataca esos puntos con patrones concretos por 10 SP en total, una inversión que entra en un sprint con nuestra velocidad media de 18,7 SP.
 

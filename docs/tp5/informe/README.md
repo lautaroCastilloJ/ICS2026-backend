@@ -14,10 +14,10 @@ El orden de lectura del PDF es el de las secciones (0 a 9): la sección 7 va des
 
 ## Pendientes antes de armar el PDF
 
-- [ ] Completar legajos y fecha en la carátula (`01`).
-- [ ] Confirmar con el equipo los dos umbrales propuestos por nosotros: Lead Time del tablero ≤ 5 días y ratio de cumplimiento ≥ 90 % (`02`, sección 4.2).
-- [ ] Revisar la redacción y ajustarla a nuestras palabras.
-- [ ] No usar `img/12-clt-ejemplo.png` como evidencia del Change Lead Time: la captura muestra la lista de PRs, no los commits ni el job de deploy (observado en la revisión del PR #17).
+- [x] Completar los integrantes con sus legajos en la carátula (`01`).
+- [x] Confirmar los dos umbrales propuestos por el equipo: Lead Time del tablero ≤ 5 días y ratio de cumplimiento ≥ 90 % (`02`, sección 4.2).
+- [x] Revisar la redacción y ajustarla a nuestras palabras.
+- [x] No usar `img/12-clt-ejemplo.png` como evidencia del Change Lead Time: la captura muestra la lista de PRs, no los commits ni el job de deploy (observado en la revisión del PR #17).
 
 ## Armado del PDF (paso 4 de la guía)
 

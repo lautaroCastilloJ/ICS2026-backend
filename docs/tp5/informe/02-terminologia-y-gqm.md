@@ -39,10 +39,6 @@ Además, SonarCloud informa la ciclomática **por archivo**, pero el umbral de l
 
 La consigna clasifica los code smells como Bloqueante, Crítica y Mayor; SonarCloud usa hoy la escala de impacto Blocker, High, Medium, Low e Info. **Mapeo elegido: Blocker = Bloqueante, High = Crítica, Medium = Mayor**, porque conserva el orden de gravedad y es el que ya usó el documento de TP5-02.
 
-### 3.5 MTTR vs. Time to Restore Service
-
-La consigna habla de *Time to Restore Service*; varias fuentes y el documento de TP5-04 usan la sigla MTTR (*Mean Time to Recovery*). Son la misma métrica DORA: el tiempo desde que el pipeline queda en rojo hasta el primer verde posterior. Usamos el nombre de la consigna y la sigla MTTR como abreviatura.
-
 ## 4. Matrices GQM
 
 ### 4.1 Matriz 1 · Calidad del producto
@@ -89,5 +85,3 @@ La consigna habla de *Time to Restore Service*; varias fuentes y el documento de
 | Q3 | Change Lead Time (mediana) | Derivada | < 1 día |
 | Q3 | Time to Restore Service (MTTR) | Derivada | < 1 día (High) |
 | Q3 | Change Failure Rate | Derivada | ≤ 15 % |
-
-> **Pendiente (Juan):** el umbral del Lead Time del tablero (≤ 5 días, una semana de trabajo) y el del ratio de cumplimiento (≥ 90 %) los propusimos nosotros porque la guía no los fija. Confirmarlos con el equipo o ajustarlos.

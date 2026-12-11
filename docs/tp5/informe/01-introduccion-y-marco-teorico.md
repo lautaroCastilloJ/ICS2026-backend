@@ -1,25 +1,28 @@
 # Informe Técnico Integrador de Métricas y Mejora Continua
 
 **Universidad Tecnológica Nacional · Facultad Regional Tucumán**
-**Ingeniería y Calidad del Software 2026 · Curso 4K3 · Trabajo Práctico N° 5**
+**Trabajo Práctico N° 5 · Ciclo lectivo 2026 · Comisión 4K3**
+
+| Dato | Detalle |
+|---|---|
+| Cátedra | Ingeniería y Calidad de Software |
+| Asunto | Métricas de Software |
+| Docentes | Teoría — Ing. Vicente, Francisco · Práctica — Ing. Chibilisco, Vicente |
 
 | Integrante | Legajo |
 |---|---|
-| Lautaro Castillo (Product Owner) | _____ |
-| Luisina Svaldi | _____ |
-| Juan Martín Molina Navarro | _____ |
-| Mateo Eduardo Arnedo | _____ |
+| Arnedo, Mateo Eduardo | 53813 |
+| Castillo, Lautaro | 50527 |
+| Molina Navarro, Juan Martín | 52640 |
+| Svaldi, Luisina María | 53873 |
 
-**Fecha:** __/12/2026
 **Repositorio:** [lautaroCastilloJ/ICS2026-backend](https://github.com/lautaroCastilloJ/ICS2026-backend)
-
-> **Pendiente (Juan):** completar legajos y fecha de entrega. Los legajos del nombre del tablero son 53813, 50527, 52640 y 53873; falta asignar cada uno a su integrante.
 
 ---
 
 ## 1. Introducción y objetivo
 
-Durante los Sprints 1 a 3 el equipo construyó la API de un e-commerce en .NET 8, la contenerizó y la despliega en Azure mediante un pipeline de GitHub Actions (TP3), al que se le agregó una suite de pruebas automatizadas que funciona como Quality Gate antes de cada despliegue (TP4). Hasta este punto sabíamos que el sistema **funcionaba**, pero no podíamos responder con datos **qué tan bien** estaba construido, **qué tan predecible** era nuestro proceso ni **qué tan rápido y seguro** entregábamos.
+Durante los Sprints 1 a 3 el equipo trabajo con la API de un e-commerce en .NET 8, la contenerizó y la despliega en Azure mediante un pipeline de GitHub Actions, al que se le agregó una suite de pruebas automatizadas que funciona como Quality Gate antes de cada despliegue. Hasta este punto sabíamos que el sistema **funcionaba**, pero no podíamos responder con datos **qué tan bien** estaba construido, **qué tan predecible** era nuestro proceso ni **qué tan rápido y seguro** entregábamos.
 
 El objetivo de este trabajo es establecer un programa formal de medición sobre tres ejes:
 
