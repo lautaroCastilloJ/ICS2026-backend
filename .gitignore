@@ -363,3 +363,10 @@ MigrationBackup/
 FodyWeavers.xsd
 # Configuracion local de desarrollo (los secretos van en User Secrets)
 appsettings.Development.json
+
+.idea/
+
+.env
+# Resultados de pruebas y cobertura (TP5)
+TestResults/
+.sonarqube/
